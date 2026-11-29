@@ -78,10 +78,10 @@ Columns include: Adoption ID, Animal Type,	Breed,	Age (Years),	Adoption Fee,	Ado
 <div align="center"><img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/9206ebb3-f691-4397-a51c-2cc3b4a8f39e" /></ins></div>
 
 ---
-5️⃣
+5️⃣ __Extract only 'Animal Type' and 'Adoption Fee' columns__
 - To __dynamically__ extract the ‘Animal Types’ and ‘Adoption Fee’ columns into an array, use the __=CHOOSECOL__ formula as shown below, where the ‘Animal Types’ column is in column 2 and ‘Adoption Fee’ is in column 5.
 ````excel
-    = TAKE($A$1:$H:$401;2;5)
+    = TAKE($A$2:$H:$401;2;5)
  ````
 <div align="center"><img width="1920" height="1017" alt="image" src="https://github.com/user-attachments/assets/8097f8d6-b9c4-42f9-95e2-506adf72e579" /></ins></div>
 
