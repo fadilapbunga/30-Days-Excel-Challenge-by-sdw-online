@@ -38,79 +38,44 @@ Columns include: Adoption ID, Animal Type,	Breed,	Age (Years),	Adoption Fee,	Ado
 
 ### <div align="center">Solving Step or Analysis</ins></div>
 
-#### <div align="center">‼️ Due to environment constraints where dynamic array functions are not supported, all analysis was performed using Microsoft Excel in a non-dynamic array setting, leveraging Advanced Filter, sorting techniques, and foundational Excel functions to achieve accurate and reliable results.‼️</ins></div>
+🔴 First, before we start, turn the sheet data on __shelter_data__ into __Table__ and it named __"Table1" (from (B2:H401)__
 
-1️⃣
-- To find unique names for all animal types, you can use the __=UNIQUE__ formula in a __dynamic array__. Use the formula below, with the array being the Animal Types column:
+1️⃣ __All unique animal types__
+- To find unique names for all animal types, we can use the __=UNIQUE__ formula in a __dynamic array__. Where the __Animal Types__ is on __B:B__ column. Use the formula below, with the array being the Animal Types column:
 ````excel
-    = UNIQUE($B$1:$B$401)
+    = UNIQUE($B$2:$B$401)
  ````
----
-- And for __a non-dynamic array__, the steps can be done as follows:  
-▶️ Block the Animal Types column  
-▶️ Select Advanced Filter  
-▶️ Select Copy to another location  
-▶️ Select the list range to be selected, which is in the Animal Types column, namely in the range $B$1:$B$401  
-▶️ Select copy to $J$1 to move the temporary results  
-▶️ And don't forget to check Unique Record Only
-
-
-<div align="center"><img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/c60f5863-ab84-49e3-88c3-ab7ca6c4d2f4" /></ins></div>
-
-<div align="center"><img width="611" height="199" alt="image" src="https://github.com/user-attachments/assets/54afad67-5262-4190-afe8-3579e4a6fea8" /></ins></div>
+<div align="center"><img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/6647d962-c328-4c28-9e5f-853f9f82133f" /></ins></div>
 
 ---
-2️⃣
-- To sort the most expensive adoptions, __a dynamic array__ can use the __=SORTBY__ formula, which sorts data based on specific criteria, as shown in the formula below:
+
+2️⃣ __Top 10 most expensive adoptions__
+- To sort the most expensive adoptions, __a dynamic array__ we can use the __=SORTBY__ formula, which sorts data based on specific criteria and _sort_order_ -1 which means _Descending_, and __=TAKE__ formula, to return the columns or rows from array start to end and _row_ is 10 because we want to only take Top 10, as shown in the formula below, and
 ````excel
-    = SORTBY($A$1:$H:$401;$E:$E;-1)
+    =TAKE(SORTBY($B$2:$H$401$;E$2:$E$401$;-1);10)
  ````
-▶️ Use the __=TAKE__ function to retrieve the top 10 data using the formula below, where row is __10__ because it is the first 10 from top to bottom, and column is __8__ because it is from left to right.
+<div align="center"><img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/8e48a29c-cb27-4fe8-8145-dc71f1470c84" /></ins></div>
+
+---
+
+3️⃣ __Adoptions made in 'Toronto' using Credit Card__
+- To filter with two __dynamic array__ criteria conditions, the __=FILTER__ function can be used by combining criteria __AND (*)__ logic as shown in the formula below, where __City__ is on __G:G__ column and __Payment_Method__ is on __H:H__ column:
 ````excel
-    = TAKE($A$1:$H:$401;10;8)
+    = FILTER($B$2:$H$401$; ($G$2:$G$401 = "Toronto") * ($H$2:$H$401 = "Credit Card"))
  ````
-▶️ And from the two formulas, when combined, it becomes:
+<div align="center"><img width="1915" height="991" alt="image" src="https://github.com/user-attachments/assets/912aa7cc-502d-4672-8dbb-19f9b6f08a81" /></ins></div>
+
+
+---
+
+4️⃣ __The 15 most recent adoptions__
+- To return the most recent adoption in __a dynamic array__, use combination formula from __=TAKE__ and __=SORTBY__
+- Then take the 15 most recent data points using the __=TAKE__ formula as shown below, where row is __15__ because it is the first 15 from top to bottom, and the __=SORTBY__ formula, which sorts data based on the recent date and _sort_order_ -1 which means _Descending_
+  
 ````excel
-    = TAKE(SORTBY($A$1:$H:$401;$E:$E;-1);10;8))
+    =TAKE(SORTBY($B$2:$H$401$;$F$2:$F$401;-1);15)
  ````
----
-- And for __a non-dynamic array__, the steps can be done as follows:  
-▶️ Use the filter feature in the Adoption fee column header.  
-▶️ Click Number filter.  
-▶️ Then select Top 10.
-
-<div align="center"><img width="1920" height="1018" alt="image" src="https://github.com/user-attachments/assets/9b89f596-93eb-4be2-afa6-5787b516ea8e" /></ins></div>
-<div align="center"><img width="1191" height="415" alt="image" src="https://github.com/user-attachments/assets/8eea0342-1fed-40de-8973-8a89ef05d1db" /></ins></div>
-AND THEN PAKE RUMUS TAKE
-
-
-
----
-3️⃣
-- To filter with two __dynamic array__ criteria conditions, the __=FILTER__ function can be used by combining criteria __AND (*)__ logic as shown in the formula below:
-````excel
-    = FILTER($A$1:$H:$401; ($G$1:$G$401 = "Toronto") * ($H$1:$H$401 = "Credit Cash"); "No Data")
- ````
----
-- And for __a non-dynamic array__, the steps can be done as follows:  
-▶️ Filter the __City__ column by checking only the __"Toronto"__ section.
-<div align="center"><img width="1920" height="1018" alt="image" src="https://github.com/user-attachments/assets/8be4b91a-6d15-4d44-86ee-98085936c575" /></ins></div>
-
-▶️ Filter the __Payment Method__ column by checking only the __"Credit Cash"__ section
-<div align="center"><img width="1920" height="1018" alt="image" src="https://github.com/user-attachments/assets/07ab4950-dae7-4791-b847-954140195d36" /></ins></div>
-<div align="center"><img width="1191" height="489" alt="image" src="https://github.com/user-attachments/assets/7792b29e-d4af-4f61-825a-96e2f5db5fa0" /></ins></div>
-
----
-4️⃣
-- To return the most recent adoption in __a dynamic array__, the first step is to ensure that the adoption date __data has been filtered from newest to oldest__.
-- Then take the 15 most recent data points using the __=TAKE__ formula as shown below, where row is __15__ because it is the first 15 from top to bottom, and column is __8__ because it is from left to right.
-````excel
-    = TAKE($A$1:$H:$401;15;8)
- ````
----
--  And for __a non-dynamic array__, the method is more or less the same. The key is to filter the Adoption Date column from Newest to Oldest and manually copy the top 15 data entries.
-<div align="center"><img width="1920" height="1016" alt="image" src="https://github.com/user-attachments/assets/31b529a6-59c2-4d35-a6a8-48f9c5c4109f" /></ins></div>
-<div align="center"><img width="1205" height="515" alt="image" src="https://github.com/user-attachments/assets/2caf968e-7fa9-4450-aad2-8f89c2a8adcd" /></ins></div>
+<div align="center"><img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/9206ebb3-f691-4397-a51c-2cc3b4a8f39e" /></ins></div>
 
 ---
 5️⃣
@@ -118,10 +83,8 @@ AND THEN PAKE RUMUS TAKE
 ````excel
     = TAKE($A$1:$H:$401;2;5)
  ````
----
-- To extract the 'Animal Type' and 'Adoption Cost' columns as __a non-dynamic array__, simply copy and paste the two columns.
-<div align="center"><img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/a413ded1-6b8f-4398-b396-78d845f4315d" /></ins></div>
-<div align="center"><img width="683" height="587" alt="image" src="https://github.com/user-attachments/assets/018e3896-21fc-4a29-afa6-4fd05483a67b" /></ins></div>
+<div align="center"><img width="1920" height="1017" alt="image" src="https://github.com/user-attachments/assets/8097f8d6-b9c4-42f9-95e2-506adf72e579" /></ins></div>
+
 
 ***
 
