@@ -7,7 +7,7 @@
   - [Results Overview](#results-overview)
 
 ### ‼️‼️ __SINCE MY DEVICE DOES NOT SUPPORT HLOOKUP (EXCEL 2010), I WILL COMPLETE THIS EXERCISE USING A COMBINATION OF VLOOKUP AND INDEX MATCH__ ‼️‼️
-
+### ⚠️ __UPDATE: I JUST UPGRADE MY MS. OFFICE TO THE NEWEST VERSION, SO I WILL STILL INCLUDE BOTH VERSIONS—ONE USING VLOOKUP AND ONE WITHOUT IT__ ⚠️
 ***
 
 ### <div align="center">Identification Database</ins></div>
@@ -62,6 +62,14 @@ You're working as a data analyst for a health clinic. Your job is to pull useful
 <div align="center"><img width="1920" height="1016" alt="image" src="https://github.com/user-attachments/assets/a2c78e03-41bf-4c8d-8821-bcdc68bb1bf9" /></ins></div>
 
 ---
+
+- Use the __=XLOOKUP__ formula, where the _lookup_value_ is the Patient ID row itself on __D6__, the _lookup_array_ is on the Appointments sheets, and the _return_array_ is the exact value we want to put is on column __Assigned Doctor__ at Appointment sheet.
+
+````excel
+        =XLOOKUP($D$6;Table1[Patient ID];Table1[Assigned Doctor])
+ ````
+
+<div align="center"><img width="1920" height="1016" alt="image" src="https://github.com/user-attachments/assets/af901c2b-bb47-4e7b-8606-5e3ca7fdcb17" /></ins></div>
 
 - And to fill in the __Doctor's Department__, use the __=VLOOKUP__ formula as shown below, where the __lookup_value is the Doctor's Department row itself, the table_array is Table1 in the Appointments sheet, and the col_index_num is 5__ because the __Doctor's Department__ is in row 5.
 
